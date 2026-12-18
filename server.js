@@ -1,8 +1,9 @@
 const express = require('express');
 const http = require('http');
-const { Server } = reequire('socket.io');
+const { Server } = require('socket.io');
 const cors = require('cors');
 const mysql = require('mysql2/promise');
+require('dotenv').config();
 
 const app = express();
 app.use(cors());
@@ -15,10 +16,10 @@ const io = new Server(server, {
 
 //  Connect to Mysql database
 const pool = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: 'Default123!',
-  database: 'chat_db',
+  host: process.env.HOSTNAME_DB || 'localhost',
+  user: process.env.USERNAME_DB,
+  password: process.env.PASSWORD_DB,
+  database: process.env.DATABASE_NAME,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0 
@@ -119,6 +120,6 @@ app.get('/api/users', async (req, res) => {
 
 app.get('/', (req, res) => res.send('Chat server is running + connected to Mysql database'));
 
-server.listen(3000, () => {
-  console.log('Server is running on port 3000');
+server.listen(process.env.PORT || 3000, () => {
+  console.log('Server is running on port ' + (process.env.PORT || 3000));
 });

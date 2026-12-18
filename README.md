@@ -8,7 +8,11 @@ Langkah - langkah yang perlu disiapkan sebelum menjalankan aplikasinya:
 
 ``` npm install mysql2 ```
 
-3. siapkan struktur tabel di dalam database chatapp_db
+3. install dependensi dotenv
+
+``` npm install dotenv --save ```
+
+4. siapkan struktur tabel di dalam database chatapp_db
 
  ```
 CREATE DATABASE chatapp_db;
@@ -30,7 +34,7 @@ CREATE TABLE messages (
   INDEX idx_room (room_id)
 );
  ```
-4.  Menjalankan aplikasinya
+5.  Menjalankan aplikasinya
 
 ``` node server.js ```
 
