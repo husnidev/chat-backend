@@ -5,9 +5,11 @@ Langkah - langkah yang perlu disiapkan sebelum menjalankan aplikasinya:
 ``` npm install express socket.io cors  ```
 
 2.  install dependensi mysql2
+
 ``` npm install mysql2 ```
 
 3. siapkan struktur tabel di dalam database chatapp_db
+
  ```
 CREATE DATABASE chatapp_db;
 USE chatapp_db;
@@ -28,3 +30,7 @@ CREATE TABLE messages (
   INDEX idx_room (room_id)
 );
  ```
+4.  Menjalankan aplikasinya
+
+``` node server.js ```
+
